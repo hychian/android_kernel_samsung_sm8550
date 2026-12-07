@@ -36,8 +36,9 @@ static int k250a_poweron(struct k250a_plat *k)
 		pr_err(TAG "%s VDD is not ready\n", __func__);
 		return 0;
 	}
-	if (k->powered) {
+	if (k->powered || regulator_is_enabled(k->vdd) > 0) {
 		pr_info(TAG "%s power is already on\n", __func__);
+		k->powered = true;
 		return 0;
 	}
 	ret = regulator_enable(k->vdd);
@@ -45,7 +46,8 @@ static int k250a_poweron(struct k250a_plat *k)
 		pr_err(TAG "%s - enable failed, ret=%d\n", __func__, ret);
 		return ret;
 	}
-	usleep_range(5000, 5100);
+	/* same settle time as the stock snvm_plat: the K250A boots before TZ talks I2C */
+	msleep(20);
 	k->powered = true;
 	return 0;
 }
@@ -61,7 +63,7 @@ static void k250a_poweroff(struct k250a_plat *k)
 	ret = regulator_disable(k->vdd);
 	if (ret)
 		pr_err(TAG "%s - disable failed, ret=%d\n", __func__, ret);
-	msleep(1);
+	usleep_range(15000, 20000);
 	k->powered = false;
 }
 
