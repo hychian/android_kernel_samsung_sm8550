@@ -39,3 +39,11 @@ config SEC_SNVM_I2C_CLOCK_CONTROL
 	  control the I2C clocks
 	  now only for MTK project
 
+
+config SEC_SNVM_PLAT_MISC
+	tristate "K250A power misc platform driver (snvm_plat)"
+	default n
+	help
+	  Platform driver for "sec_k250a_platform_misc" nodes (Galaxy Tab S9+).
+	  Exposes /dev/k250a so userspace can power the K250A while the
+	  secure element is accessed through the SPU. Built as snvm_plat.ko.

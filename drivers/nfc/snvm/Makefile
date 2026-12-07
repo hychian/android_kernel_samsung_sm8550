@@ -22,3 +22,6 @@ obj-$(CONFIG_STAR_K250A_LEGO) += sec_star.o \
 			hal/ese_hal.o \
 			sec_k250a.o
 endif
+
+obj-$(CONFIG_SEC_SNVM_PLAT_MISC) += snvm_plat.o
+snvm_plat-y := sec_k250a_plat.o
