@@ -77,6 +77,7 @@ EXPORT_SYMBOL(flush_dcache_page);
  * Additional functions defined in assembly.
  */
 EXPORT_SYMBOL(caches_clean_inval_pou);
+EXPORT_SYMBOL_GPL(dcache_clean_inval_poc); /* Aegis: SUSFS guard module */
 
 #ifdef CONFIG_ARCH_HAS_PMEM_API
 void arch_wb_cache_pmem(void *addr, size_t size)

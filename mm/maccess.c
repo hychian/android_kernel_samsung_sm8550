@@ -77,6 +77,7 @@ Efault:
 	pagefault_enable();
 	return -EFAULT;
 }
+EXPORT_SYMBOL_GPL(copy_to_kernel_nofault); /* Aegis: SUSFS guard module */
 
 long strncpy_from_kernel_nofault(char *dst, const void *unsafe_addr, long count)
 {
