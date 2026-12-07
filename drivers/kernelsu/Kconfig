@@ -43,4 +43,13 @@ config KSU_X86_PATCH_SYSCALL_DISPATCHER
 	  Dynamically patch x64's hardened syscall dispatcher to support syscall hooks. This is a
 	  replacement for a kernel source code patch, and is useful for x86_64 LKM mode.
 
+config KSU_SUSFS_LKM
+	tristate "SUSFS v2.3.0 guard module (loaded by ksud)"
+	depends on KSU && m
+	default n
+	help
+	  Builds susfs_guard_lkm.ko in-tree so it is signed with the kernel's
+	  module key. It is not auto-loaded: a KernelSU-Next module loads it
+	  with `ksud insmod` at post-fs-data.
+
 endmenu
