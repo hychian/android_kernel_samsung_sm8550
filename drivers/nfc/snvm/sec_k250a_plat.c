@@ -36,9 +36,9 @@ static int k250a_poweron(struct k250a_plat *k)
 		pr_err(TAG "%s VDD is not ready\n", __func__);
 		return 0;
 	}
-	if (k->powered || regulator_is_enabled(k->vdd) > 0) {
+	/* regulator_enable() is refcounted: only track our own reference */
+	if (k->powered) {
 		pr_info(TAG "%s power is already on\n", __func__);
-		k->powered = true;
 		return 0;
 	}
 	ret = regulator_enable(k->vdd);
